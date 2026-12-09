@@ -1,0 +1,231 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@layer base {
+  :root {
+    --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-fast: 160ms;
+    --duration-normal: 220ms;
+    --duration-progress: 320ms;
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    transition: outline-offset 120ms ease-out;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab']:not([aria-disabled='true']),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Calm, intentional animation system */
+@keyframes levup-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes levup-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes levup-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes levup-dialog-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes levup-dialog-exit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes levup-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes levup-check-pop {
+  0% {
+    transform: scale(0.85);
+  }
+  65% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.levup-page-enter {
+  animation: levup-page-enter var(--duration-normal) var(--ease-standard);
+}
+
+.levup-panel-enter {
+  animation: levup-panel-enter var(--duration-normal) var(--ease-standard);
+}
+
+.levup-card-interactive {
+  transition:
+    transform var(--duration-normal) var(--ease-standard),
+    border-color var(--duration-normal) var(--ease-standard),
+    background-color var(--duration-normal) var(--ease-standard),
+    box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.levup-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+.levup-nav-link {
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.levup-check-btn {
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.levup-check-btn:hover:not(:disabled) {
+  transform: scale(1.08);
+}
+
+.levup-check-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.levup-check-done {
+  animation: levup-check-pop var(--duration-normal) var(--ease-standard);
+}
+
+.levup-progress-fill {
+  transition: width var(--duration-progress) var(--ease-standard);
+}
+
+.levup-dialog-overlay[data-state='open'] {
+  animation: levup-fade-in var(--duration-normal) var(--ease-standard);
+}
+
+.levup-dialog-overlay[data-state='closed'] {
+  animation: levup-fade-out var(--duration-fast) ease-in;
+}
+
+.levup-dialog-content[data-state='open'] {
+  animation: levup-dialog-enter var(--duration-normal) var(--ease-standard);
+}
+
+.levup-dialog-content[data-state='closed'] {
+  animation: levup-dialog-exit var(--duration-fast) ease-in;
+}
+
+/* Reduced motion support: OS preference + explicit in-app setting */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .levup-card-interactive:hover,
+  .levup-btn:active:enabled,
+  .levup-check-btn:hover:not(:disabled),
+  .levup-check-btn:active:not(:disabled) {
+    transform: none !important;
+  }
+}
+
+[data-reduced-motion='true'] *,
+[data-reduced-motion='true'] *::before,
+[data-reduced-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+[data-reduced-motion='true'] .levup-card-interactive:hover,
+[data-reduced-motion='true'] .levup-btn:active:enabled,
+[data-reduced-motion='true'] .levup-check-btn:hover:not(:disabled),
+[data-reduced-motion='true'] .levup-check-btn:active:not(:disabled) {
+  transform: none !important;
+}
